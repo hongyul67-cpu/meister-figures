@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>개인함 · 잠금</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101725;color:#f0f4ff;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:18px;font-family:"맑은 고딕",system-ui,sans-serif;word-break:keep-all}
+main{width:min(100%,394px);background:#1b2537;border:1px solid #394967;padding:clamp(20px,6vw,32px);border-radius:22px;box-shadow:0 18px 60px #080c1655}
+svg{background:#302b4a;color:#cbbbff;padding:11px;border-radius:14px;display:block}
+h1{font-size:24px;letter-spacing:-1px;margin:20px 0 8px}p{font-size:14px;color:#c1cde2;line-height:1.65;margin:0 0 23px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
+button,input,#download{width:100%;border-radius:10px;padding:14px 12px;font:inherit;font-size:16px}
+input{background:#0e1726;border:1px solid #526482;color:white}
+button,#download{margin-top:12px;background:#c8baff;color:#1d1633;font-weight:bold;cursor:pointer;border:none;text-decoration:none;text-align:center}
+button:disabled{opacity:.65}#download:not([hidden]){display:block}input:focus-visible,button:focus-visible{outline:3px solid #97dff4;outline-offset:2px}
+#status:not(:empty){font-size:14px;line-height:1.6;color:#ffd1a1;margin-top:14px}
+</style></head><body>
+<main>
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
+<h1>개인함</h1>
+<p>이 자료를 열려면 개인함 코드가 필요합니다.</p>
+<form id="entry" autocomplete="off">
+<label for="code">개인함 코드</label>
+<input id="code" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+<button id="submit" type="submit">잠금 해제</button>
+</form>
+<div role="status" id="status"></div><a id="download" hidden>파일 열기</a>
+<noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script id="sealed" type="application/json">{"salt":"nUrqZhp2+tZyEt3rnGC92g==","body":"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"}</script>
+<script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id), input=byId('code'), submit=byId('submit'), status=byId('status');
+const bytes=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+const base=new URL('/'+location.pathname.split('/')[1]+'/',location.origin);
+const nameOf=url=>decodeURIComponent(new URL(url,location.href).pathname.slice(base.pathname.length)).normalize('NFC');
+async function decrypt(key,buf){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+}
+async function unpack(key,packet){
+  const data=await decrypt(key,bytes(packet.body));
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+async function derive(code,salt){
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(salt)},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+function resources(key,files){
+  const cache=new Map();
+  return async name=>{
+    if(!Object.hasOwn(files,name))throw Error('missing');
+    if(!cache.has(name)){
+      const [id,type]=files[name];
+      cache.set(name,(async()=>{
+        const res=await fetch(new URL('files/'+id+'.bin',base));
+        if(!res.ok)throw Error('missing');
+        const data=await decrypt(key,new Uint8Array(await res.arrayBuffer()));
+        return URL.createObjectURL(new Blob([data],{type}));
+      })().catch(e=>{cache.delete(name);throw e}));
+    }
+    return cache.get(name);
+  };
+}
+function bindFiles(key,files){
+  const urlFor=resources(key,files);
+  const imgs=[...document.images].filter(im=>im.dataset.file);
+  async function load(im){
+    try{im.src=await urlFor(im.dataset.file)}catch{im.alt='그림을 불러오지 못했습니다. 눌러서 다시 열어 보세요.'}
+  }
+  if(imgs.length){
+    const watcher=new IntersectionObserver(entries=>{
+      for(const item of entries)if(item.isIntersecting){
+        watcher.unobserve(item.target);load(item.target);
+      }
+    },{rootMargin:'600px'});
+    for(const im of imgs)watcher.observe(im);
+  }
+  document.addEventListener('click',async e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||!a.href.startsWith(base.href)||a.getAttribute('href').startsWith('#'))return;
+    const file=nameOf(a.href);
+    if(!Object.hasOwn(files,file))return;
+    e.preventDefault();
+    const view=a.target==='_blank'&&!a.download;
+    const tab=view?window.open('about:blank','_blank'):null;
+    if(tab)tab.opener=null;
+    try{
+      const url=await urlFor(file);
+      if(tab){tab.location.replace(url);return}
+      const tmp=document.createElement('a');
+      tmp.href=url;tmp.download=a.download||file.split('/').pop();tmp.click();
+    }catch{if(tab)tab.close();alert('자료를 받지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}
+  });
+}
+async function show(key,data){
+  if(!data.html){
+    const name=nameOf(location.href);
+    const url=await resources(key,data.files)(name);
+    const a=byId('download');
+    a.href=url;a.textContent=name.split('/').pop();
+    if(!/\.(png|pdf|txt)$/i.test(name))a.download=a.textContent;
+    a.hidden=false;byId('entry').hidden=true;status.textContent='잠금이 풀렸습니다. 아래 파일을 선택하세요.';
+    return;
+  }
+  document.open();
+  window.addEventListener('pagehide',e=>{if(e.persisted)document.documentElement.style.visibility='hidden'});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  if(data.files)document.addEventListener('DOMContentLoaded',()=>bindFiles(key,data.files),{once:true});
+  document.write(data.html);
+  document.close();
+}
+window.addEventListener('pageshow',()=>{input.value=''});
+byId('entry').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submit.disabled)return;
+  if(!window.crypto?.subtle||!window.DecompressionStream){status.textContent='최신 크롬 또는 엣지에서 열어 주세요.';return}
+  submit.disabled=true;status.textContent='확인 중…';
+  try{
+    const packet=JSON.parse(byId('sealed').textContent);
+    const pending=derive(input.value.trim().normalize('NFC'),packet.salt);
+    input.value='';
+    const key=await pending;
+    const data=await unpack(key,packet);
+    await show(key,data);
+  }catch(err){
+    input.value='';submit.disabled=false;
+    status.textContent=err.name==='OperationError'?'개인함 코드가 맞지 않습니다. 다시 입력해 주세요.':'자료를 열지 못했습니다. 주소와 연결을 확인해 주세요.';
+    input.focus();
+  }
+});
+})();
+</script>
+</body></html>

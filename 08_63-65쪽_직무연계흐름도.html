@@ -1,217 +1,136 @@
-<meta charset="utf-8">
-<title>핵심 직무 교육과정 연계</title>
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>개인함 · 잠금</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;
-       background:radial-gradient(1200px 600px at 15% 0%,#eef5ff 0%,#f7fafd 45%,#fff 100%)}
-  .wrap{width:1600px;padding:38px 46px 32px;position:relative;overflow:hidden}
-  .wrap::before{content:'';position:absolute;inset:0;
-    background-image:linear-gradient(#e8eff7 1px,transparent 1px),linear-gradient(90deg,#e8eff7 1px,transparent 1px);
-    background-size:46px 46px;opacity:.5;pointer-events:none}
-  h1{position:relative;font-size:32px;color:#0d2c52;letter-spacing:-1px}
-  h1 em{font-style:normal;color:#2563eb}
-  .sub{position:relative;margin-top:6px;font-size:13.5px;color:#64748b}
-  .story{position:relative;display:flex;align-items:center;gap:10px;margin:14px 0 18px;font-size:17px;font-weight:700}
-  .st{padding:7px 20px;border-radius:30px;color:#fff;box-shadow:0 4px 14px rgba(30,70,140,.22)}
-  .arw{font-size:18px;color:#94a8c0}
-
-  .cols{position:relative;display:grid;grid-template-columns:196px 40px 292px 40px 320px 40px 240px 40px 296px;
-        align-items:stretch}
-  .head{position:relative;display:grid;grid-template-columns:196px 40px 292px 40px 320px 40px 240px 40px 296px;
-        margin-bottom:9px}
-  .hb{border-radius:11px;padding:9px 8px;text-align:center;color:#fff;box-shadow:0 5px 15px rgba(20,50,100,.18)}
-  .hb .n{font-size:10.5px;font-weight:800;opacity:.82;letter-spacing:1.4px}
-  .hb .t{font-size:15px;font-weight:800;letter-spacing:-.5px;margin-top:1px}
-
-  .gut{display:flex;align-items:center;justify-content:center}
-  .gut .a{width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(20,50,100,.18);
-      display:flex;align-items:center;justify-content:center;font-size:13px;color:#2563eb;font-weight:900}
-
-  .pane{border-radius:15px;background:#fff;box-shadow:0 10px 26px rgba(20,50,100,.12);padding:14px 13px;
-      display:flex;flex-direction:column;gap:9px;justify-content:space-evenly}
-  .pane.tall{background:linear-gradient(165deg,#fff,#f4f8fd)}
-  .pane .gl{font-size:10.5px;font-weight:800;color:#64748b;letter-spacing:1px;margin-bottom:-3px}
-  .chip{border-radius:9px;padding:7px 10px;font-size:12.8px;font-weight:700;color:#12306b;background:#eaf2fd;
-      box-shadow:inset 0 0 0 1px #d3e3f8;line-height:1.3}
-  .chip i{font-style:normal;display:block;font-size:10.8px;color:#6b8bb5;font-weight:700;margin-top:2px}
-  .chip.dom{background:#e8f1fb;box-shadow:inset 0 0 0 1px #cfe0f5;color:#123566}
-  .chip.dig{background:#ecebfd;box-shadow:inset 0 0 0 1px #d9d6fb;color:#312e81}
-  .chip.ax{background:#fef3c7;box-shadow:inset 0 0 0 1px #fde28a;color:#7c4a03}
-  .chip .nw{background:#1d4ed8;color:#fff;font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px}
-  .grpttl{font-size:11.5px;font-weight:800;color:#fff;border-radius:7px;padding:4px 9px;letter-spacing:-.3px}
-  .tagrow{display:flex;flex-wrap:wrap;gap:5px}
-  .tagrow span{font-size:11.8px;font-weight:700;border-radius:7px;padding:5px 8px;line-height:1.2}
-
-  /* 3 트랙 행 */
-  .track{display:contents}
-  .cellwrap{display:grid;grid-template-rows:repeat(3,1fr);gap:11px}
-  .tcard{border-radius:14px;padding:12px 13px;box-shadow:0 9px 24px rgba(20,50,100,.14);display:flex;
-      flex-direction:column;gap:8px;justify-content:center;flex:1}
-  .cap{border-radius:14px;padding:14px 14px;color:#fff;display:flex;flex-direction:column;justify-content:center;
-      gap:6px;flex:1;box-shadow:0 10px 26px rgba(20,50,100,.24)}
-  .cap .no{font-size:11px;font-weight:800;opacity:.85;letter-spacing:1.5px}
-  .cap .t{font-size:16.5px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
-  .cap .d{font-size:11.5px;opacity:.88;line-height:1.45;font-weight:700}
-  .cmp{border-radius:14px;background:#fff;padding:12px 13px;box-shadow:0 9px 24px rgba(20,50,100,.12);
-      display:flex;flex-direction:column;gap:7px;justify-content:center;flex:1}
-  .cmp .cl{font-size:10.5px;font-weight:800;color:#94a3b8;letter-spacing:.8px}
-  .cmp .list{display:flex;flex-wrap:wrap;gap:5px}
-  .cmp .list span{font-size:11.8px;font-weight:700;border-radius:7px;padding:5px 8px;background:#f1f5f9;
-      color:#334155;box-shadow:inset 0 0 0 1px #e2e8f0;line-height:1.2}
-  .cmp .list span b{font-weight:800}
-
-  .sk{border-radius:11px;padding:9px 11px;font-size:12.8px;font-weight:700;line-height:1.35;position:relative}
-  .sk .lab{font-size:10.5px;font-weight:800;opacity:.8;display:block;margin-bottom:2px;letter-spacing:.5px}
-  .sk i{font-style:normal;display:block;font-size:11px;font-weight:600;opacity:.85;margin-top:3px;line-height:1.4}
-  .sk .fix{position:absolute;right:9px;top:8px;background:#1d4ed8;color:#fff;font-size:9.5px;font-weight:800;
-      border-radius:5px;padding:1px 6px}
-
-  .foot{position:relative;margin-top:16px;display:grid;grid-template-columns:1fr 470px;gap:14px}
-  .fb{border-radius:15px;background:#fff;padding:16px 20px;box-shadow:0 10px 26px rgba(20,50,100,.12)}
-  .fb h3{font-size:14px;color:#0d2c52;margin-bottom:9px;letter-spacing:-.4px}
-  .fb .r{display:flex;gap:10px;font-size:12.5px;line-height:1.5;color:#334155;margin-bottom:7px}
-  .fb .r>b{flex:none;width:78px;font-size:11px;font-weight:800;color:#fff;background:#475569;border-radius:6px;
-      padding:3px 0;text-align:center;height:21px}
-  .fb .r>b.w{background:#f59e0b}
-  .src{border-radius:15px;background:linear-gradient(150deg,#1e3a8a,#312e81);color:#fff;padding:16px 20px;
-      box-shadow:0 12px 30px rgba(20,50,100,.26)}
-  .src h3{font-size:14px;margin-bottom:9px;letter-spacing:-.4px}
-  .src p{font-size:12.2px;line-height:1.6;opacity:.93;margin-bottom:6px}
-  .src p b{color:#fde68a}
-</style>
-
-<div class="wrap">
-  <h1>핵심 직무에 따른 <em>교육과정 연계</em> — 5단 흐름도</h1>
-  <div class="sub">신청서 7.5 &lt;학과별 핵심 직무에 따른 교육과정 연계표&gt; · &lt;AI+X 관련 협약 체결 예정 산업체 목록&gt; &nbsp;|&nbsp; 피지컬AI로봇운용과</div>
-  <div class="story">
-    <span class="st" style="background:linear-gradient(135deg,#38bdf8,#0284c7)">부품을 안다</span>
-    <span class="arw">▶</span>
-    <span class="st" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">장치를 움직인다</span>
-    <span class="arw">▶</span>
-    <span class="st" style="background:linear-gradient(135deg,#6366f1,#4f46e5)">라인을 통합한다</span>
-    <span class="arw">▶</span>
-    <span class="st" style="background:linear-gradient(135deg,#f59e0b,#d97706)">협약 기업으로 간다</span>
-  </div>
-
-  <div class="head">
-    <div class="hb" style="background:linear-gradient(135deg,#38bdf8,#0284c7)"><div class="n">STEP 1</div><div class="t">기초 역량</div></div><div></div>
-    <div class="hb" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)"><div class="n">STEP 2</div><div class="t">학과 교과</div></div><div></div>
-    <div class="hb" style="background:linear-gradient(135deg,#6366f1,#4338ca)"><div class="n">STEP 3</div><div class="t">심화 역량</div></div><div></div>
-    <div class="hb" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"><div class="n">STEP 4</div><div class="t">핵심 직무</div></div><div></div>
-    <div class="hb" style="background:linear-gradient(135deg,#f59e0b,#d97706)"><div class="n">STEP 5</div><div class="t">협약 기업</div></div>
-  </div>
-
-  <div class="cols">
-    <!-- STEP 1 -->
-    <div class="pane tall">
-      <div class="gl">1학년 · 전공일반 12학점</div>
-      <div class="chip">도면 해독 · 작성<i>기계 제도</i></div>
-      <div class="chip">기계 구조 · 재료<i>기계 일반</i></div>
-      <div class="chip">회로 · 시퀀스 기초<i>전기 · 전자 일반</i></div>
-      <div class="chip">유공압 · 자동화 기구<i>자동화 설비</i></div>
-      <div class="chip dig">AI · 데이터 기초<i>인공지능 일반</i></div>
-      <div class="gl" style="margin-top:4px">공통</div>
-      <div class="chip" style="background:#f1f5f9;box-shadow:inset 0 0 0 1px #e2e8f0;color:#475569">직업기초능력 10개 영역<i>성공적인 직업생활 · 2-2</i></div>
-    </div>
-    <div class="gut"><div class="a">▶</div></div>
-
-    <!-- STEP 2 -->
-    <div class="pane tall">
-      <div class="grpttl" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">도메인 지식</div>
-      <div class="tagrow">
-        <span class="chip dom">기계 일반</span><span class="chip dom">자동화 설비</span><span class="chip dom">기계 제도</span>
-        <span class="chip dom">기계요소설계</span><span class="chip dom">기계수동조립</span>
-        <span class="chip dom">기계소프트웨어개발</span><span class="chip dom">기계제어설계</span>
-      </div>
-      <div class="grpttl" style="background:linear-gradient(135deg,#6366f1,#4338ca);margin-top:4px">디지털 역량 (AI · 데이터 리터러시)</div>
-      <div class="tagrow">
-        <span class="chip dig">인공지능 일반</span><span class="chip dig">빅 데이터 분석</span>
-        <span class="chip dig">전기 · 전자 일반</span><span class="chip dig">스마트 공장 일반</span>
-      </div>
-      <div class="grpttl" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-top:4px">AX 역량</div>
-      <div class="tagrow">
-        <span class="chip ax">로봇과 공학세계</span>
-        <span class="chip ax">AMR 운용</span><span class="chip ax">AI 로봇과 자동제어</span>
-        <span class="chip ax">스마트팩토리 프로세서</span>
-        <span class="chip ax">캡스톤 디자인<span class="nw">신설 6학점</span></span>
-      </div>
-    </div>
-    <div class="gut"><div class="a">▶</div></div>
-
-    <!-- STEP 3 -->
-    <div class="cellwrap">
-      <div class="tcard" style="background:#e8f6fe;box-shadow:inset 0 0 0 2px #b6e2f8,0 9px 24px rgba(20,50,100,.10)">
-        <div class="sk" style="background:#fff;color:#0b4a6e"><span class="lab">역량 ①</span>지능형 PLC 제어 및 센서 활용 능력<i>기계소프트웨어개발 — 센서 활용 기술 · 모터 제어 · PLC제어 특수 모듈 · HMI 프로그램 개발</i></div>
-        <div class="sk" style="background:#fff;color:#0b4a6e"><span class="lab">역량 ②</span>지능형 자동화 시스템 설계 능력<i>기계제어설계 — 유공압제어설계 · 제어로직적용</i></div>
-      </div>
-      <div class="tcard" style="background:#ecebfd;box-shadow:inset 0 0 0 2px #cdc9fb,0 9px 24px rgba(20,50,100,.10)">
-        <div class="sk" style="background:#fff;color:#312e81"><span class="fix">문장 교체</span><span class="lab">역량 ③</span>로봇 운용 프로그래밍 및 제어 통신 구축<i>PLC · 컨트롤러와 로봇 간 인터페이스를 구성하고, 운반로봇의 동작을 프로그래밍하여 생산 라인과 연동하는 능력</i></div>
-        <div class="sk" style="background:#fff;color:#312e81"><span class="lab">역량 ④</span>자율주행 로봇 경로계획 이해 및 센서 활용<i>AMR 운용 — 로봇 이동지능 개발 · 환경 인지지능 개발</i></div>
-      </div>
-      <div class="tcard" style="background:#fef4de;box-shadow:inset 0 0 0 2px #fbdfa0,0 9px 24px rgba(20,50,100,.10)">
-        <div class="sk" style="background:#fff;color:#7c4a03"><span class="lab">역량 ⑤</span>시스템 통합 및 문제 해결 역량<i>스마트팩토리 프로세서 · 캡스톤 디자인</i></div>
-        <div class="sk" style="background:#fff;color:#7c4a03"><span class="lab">역량 ⑥</span>융합 데이터 분석 및 모니터링<i>빅 데이터 분석 · 스마트 공장 일반</i></div>
-      </div>
-    </div>
-    <div class="gut"><div class="a">▶</div></div>
-
-    <!-- STEP 4 -->
-    <div class="cellwrap">
-      <div class="cap" style="background:linear-gradient(155deg,#38bdf8,#0284c7)">
-        <div class="no">핵심 직무 ①</div>
-        <div class="t">AI 지능형<br>자동화 시스템<br>설계 및 제어</div>
-        <div class="d">공유압 · 모터 · PLC · HMI로 설비를 제어하고 라인을 설계한다</div>
-      </div>
-      <div class="cap" style="background:linear-gradient(155deg,#6366f1,#4338ca)">
-        <div class="no">핵심 직무 ②</div>
-        <div class="t">자율주행<br>운반로봇<br>시스템 운용</div>
-        <div class="d">AMR을 생산 라인과 연동하고 관제한다</div>
-      </div>
-      <div class="cap" style="background:linear-gradient(155deg,#f59e0b,#d97706)">
-        <div class="no">핵심 직무 ③</div>
-        <div class="t">스마트팩토리<br>시스템 통합<br>관리자</div>
-        <div class="d">설비 · 로봇 · 데이터를 하나의 공정으로 통합한다</div>
-      </div>
-    </div>
-    <div class="gut"><div class="a">▶</div></div>
-
-    <!-- STEP 5 -->
-    <div class="cellwrap">
-      <div class="cmp">
-        <div class="cl">자동화 · 공정제어 / 산업용 PC · 센서 &nbsp;4개사</div>
-        <div class="list">
-          <span>나이스테크㈜</span><span>이앤비솔루션㈜</span><span>아이피씨엔비㈜</span><span>에이딘 로보틱스㈜</span>
-        </div>
-      </div>
-      <div class="cmp">
-        <div class="cl">로봇 자동화 · AMR &nbsp;3개사</div>
-        <div class="list">
-          <span>로보게이트㈜</span><span>클로봇㈜</span><span>씨메스㈜</span>
-        </div>
-      </div>
-      <div class="cmp">
-        <div class="cl">MES · 설비운용 / 스마트팩토리 / 비전 검사 &nbsp;8개사</div>
-        <div class="list">
-          <span>런시스㈜</span><span>스마트코어㈜</span><span>코어엠㈜</span><span>미래아이앤티㈜</span>
-          <span>스마트에스아이㈜</span><span>엠씨링크㈜</span><span>비전에셀㈜</span><span>트윔㈜</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="foot">
-    <div class="fb">
-      <h3>이 그림이 담고 있는 변경 사항</h3>
-      <div class="r"><b class="w">교과 추가</b><span>[AX 역량] 그룹에 <b>캡스톤 디자인</b>(6학점 · 3-2)을 추가 — 새 편제표의 신설 과목이며, 핵심 직무 3개를 하나로 묶는 최종 증명물. <b style="color:#b45309">(확인 필요)</b> 7.5 표 검토 시점(2026-08-20)에는 &lsquo;자동화 미니 프로젝트&rsquo;(2학점 · 2-2)도 함께 추가하기로 했으나, 최종 편제표에는 해당 과목이 없어 이 그림에서는 제외함</span></div>
-      <div class="r"><b class="w">역량 ③</b><span>기존 [로봇 프로그래밍 및 임베디드 제어] — 'C언어·파이썬으로 제어 보드를 프로그래밍' 서술에 대응하는 교과가 편제표에 없어(빅 데이터 분석의 파이썬은 데이터 분석용) '어느 과목에서 배우는가'에 답할 수 없었음. <b>[로봇 운용 프로그래밍 및 제어 통신 구축]</b>으로 교체해 AMR 운용 · AI 로봇과 자동제어와 연결</span></div>
-      <div class="r"><b>표기 통일</b><span>'빅데이터분석' → 피지컬AI설계제작과 · 피지컬AI시스템제어과 편제표 표기인 <b>빅 데이터 분석</b>으로 통일</span></div>
-      <div class="r"><b>미포함</b><span>'성공적인 직업생활'(2학점)은 직업기초능력(C) 영역이라 도메인 · 디지털 · AX 세 그룹 어디에도 해당하지 않아 7.5 표에서는 제외 — 이 그림에서는 STEP 1 하단에 별도 표기</span></div>
-    </div>
-    <div class="src">
-      <h3>근거와 참고 사례</h3>
-      <p><b>STEP 1~2</b> 새 편제표(7.4.4)의 전공일반 · 전공실무 과목 &nbsp;/&nbsp; <b>STEP 3~4</b> 7.5 연계표의 핵심 직무 3개 · 핵심 역량 6개 &nbsp;/&nbsp; <b>STEP 5</b> AI+X 협약 예정 산업체 15개사(전 업체 배치, 중복 없음)</p>
-      <p>합격본 4개교(서울반도체고 · 부산반도체마이스터고 · 국제배터리마이스터고 · 경주공업고)는 <b>모두 이 자리에 그림</b>을 배치함. 서울반도체고 49쪽이 같은 형태의 5단 흐름도이고, 부산반도체고 41쪽은 교과목 ↔ 기업분야 ↔ NCS 세분류 연결선도임.</p>
-      <p style="opacity:.8;font-size:11.5px">※ 현행 신청서는 이 자리에 텍스트 표만 있음 — 우선순위 '높음' 항목.</p>
-    </div>
-  </div>
-</div>
+*{box-sizing:border-box}
+body{margin:0;background:#101725;color:#f0f4ff;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:18px;font-family:"맑은 고딕",system-ui,sans-serif;word-break:keep-all}
+main{width:min(100%,394px);background:#1b2537;border:1px solid #394967;padding:clamp(20px,6vw,32px);border-radius:22px;box-shadow:0 18px 60px #080c1655}
+svg{background:#302b4a;color:#cbbbff;padding:11px;border-radius:14px;display:block}
+h1{font-size:24px;letter-spacing:-1px;margin:20px 0 8px}p{font-size:14px;color:#c1cde2;line-height:1.65;margin:0 0 23px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
+button,input,#download{width:100%;border-radius:10px;padding:14px 12px;font:inherit;font-size:16px}
+input{background:#0e1726;border:1px solid #526482;color:white}
+button,#download{margin-top:12px;background:#c8baff;color:#1d1633;font-weight:bold;cursor:pointer;border:none;text-decoration:none;text-align:center}
+button:disabled{opacity:.65}#download:not([hidden]){display:block}input:focus-visible,button:focus-visible{outline:3px solid #97dff4;outline-offset:2px}
+#status:not(:empty){font-size:14px;line-height:1.6;color:#ffd1a1;margin-top:14px}
+</style></head><body>
+<main>
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
+<h1>개인함</h1>
+<p>이 자료를 열려면 개인함 코드가 필요합니다.</p>
+<form id="entry" autocomplete="off">
+<label for="code">개인함 코드</label>
+<input id="code" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+<button id="submit" type="submit">잠금 해제</button>
+</form>
+<div role="status" id="status"></div><a id="download" hidden>파일 열기</a>
+<noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script id="sealed" type="application/json">{"salt":"nUrqZhp2+tZyEt3rnGC92g==","body":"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"}</script>
+<script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id), input=byId('code'), submit=byId('submit'), status=byId('status');
+const bytes=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+const base=new URL('/'+location.pathname.split('/')[1]+'/',location.origin);
+const nameOf=url=>decodeURIComponent(new URL(url,location.href).pathname.slice(base.pathname.length)).normalize('NFC');
+async function decrypt(key,buf){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+}
+async function unpack(key,packet){
+  const data=await decrypt(key,bytes(packet.body));
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+async function derive(code,salt){
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(salt)},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+function resources(key,files){
+  const cache=new Map();
+  return async name=>{
+    if(!Object.hasOwn(files,name))throw Error('missing');
+    if(!cache.has(name)){
+      const [id,type]=files[name];
+      cache.set(name,(async()=>{
+        const res=await fetch(new URL('files/'+id+'.bin',base));
+        if(!res.ok)throw Error('missing');
+        const data=await decrypt(key,new Uint8Array(await res.arrayBuffer()));
+        return URL.createObjectURL(new Blob([data],{type}));
+      })().catch(e=>{cache.delete(name);throw e}));
+    }
+    return cache.get(name);
+  };
+}
+function bindFiles(key,files){
+  const urlFor=resources(key,files);
+  const imgs=[...document.images].filter(im=>im.dataset.file);
+  async function load(im){
+    try{im.src=await urlFor(im.dataset.file)}catch{im.alt='그림을 불러오지 못했습니다. 눌러서 다시 열어 보세요.'}
+  }
+  if(imgs.length){
+    const watcher=new IntersectionObserver(entries=>{
+      for(const item of entries)if(item.isIntersecting){
+        watcher.unobserve(item.target);load(item.target);
+      }
+    },{rootMargin:'600px'});
+    for(const im of imgs)watcher.observe(im);
+  }
+  document.addEventListener('click',async e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||!a.href.startsWith(base.href)||a.getAttribute('href').startsWith('#'))return;
+    const file=nameOf(a.href);
+    if(!Object.hasOwn(files,file))return;
+    e.preventDefault();
+    const view=a.target==='_blank'&&!a.download;
+    const tab=view?window.open('about:blank','_blank'):null;
+    if(tab)tab.opener=null;
+    try{
+      const url=await urlFor(file);
+      if(tab){tab.location.replace(url);return}
+      const tmp=document.createElement('a');
+      tmp.href=url;tmp.download=a.download||file.split('/').pop();tmp.click();
+    }catch{if(tab)tab.close();alert('자료를 받지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}
+  });
+}
+async function show(key,data){
+  if(!data.html){
+    const name=nameOf(location.href);
+    const url=await resources(key,data.files)(name);
+    const a=byId('download');
+    a.href=url;a.textContent=name.split('/').pop();
+    if(!/\.(png|pdf|txt)$/i.test(name))a.download=a.textContent;
+    a.hidden=false;byId('entry').hidden=true;status.textContent='잠금이 풀렸습니다. 아래 파일을 선택하세요.';
+    return;
+  }
+  document.open();
+  window.addEventListener('pagehide',e=>{if(e.persisted)document.documentElement.style.visibility='hidden'});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  if(data.files)document.addEventListener('DOMContentLoaded',()=>bindFiles(key,data.files),{once:true});
+  document.write(data.html);
+  document.close();
+}
+window.addEventListener('pageshow',()=>{input.value=''});
+byId('entry').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submit.disabled)return;
+  if(!window.crypto?.subtle||!window.DecompressionStream){status.textContent='최신 크롬 또는 엣지에서 열어 주세요.';return}
+  submit.disabled=true;status.textContent='확인 중…';
+  try{
+    const packet=JSON.parse(byId('sealed').textContent);
+    const pending=derive(input.value.trim().normalize('NFC'),packet.salt);
+    input.value='';
+    const key=await pending;
+    const data=await unpack(key,packet);
+    await show(key,data);
+  }catch(err){
+    input.value='';submit.disabled=false;
+    status.textContent=err.name==='OperationError'?'개인함 코드가 맞지 않습니다. 다시 입력해 주세요.':'자료를 열지 못했습니다. 주소와 연결을 확인해 주세요.';
+    input.focus();
+  }
+});
+})();
+</script>
+</body></html>

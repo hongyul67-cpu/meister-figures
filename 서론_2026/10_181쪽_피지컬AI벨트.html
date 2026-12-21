@@ -1,26 +1,136 @@
-<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Malgun Gothic",sans-serif;background:#fff}
-.f{position:relative;overflow:hidden;border-radius:22px}
-.f:before{content:"";position:absolute;left:0;top:0;right:0;height:12px;z-index:3;background:linear-gradient(90deg,#F03E3E,#FD7E14,#FAB005,#40C057,#15AABF,#4C6EF5,#7950F2)}
-.yr{display:inline-block;background:#F03E3E;color:#fff;border-radius:30px;padding:2px 14px;margin-left:8px;font-size:.75em;vertical-align:middle}
-
-.f{width:760px;height:533px;background:linear-gradient(135deg,#F3F0FF,#FFF0F6 50%,#FFF4E6);padding:26px 20px 14px}
-h1{font-size:35px;text-align:center;color:#fff;background:linear-gradient(90deg,#7048E8,#D6336C);border-radius:16px;padding:8px 0;letter-spacing:-1px;box-shadow:0 5px 12px rgba(0,0,0,.18)}
-.sub{text-align:center;font-size:21px;font-weight:700;color:#495057;margin:12px 0 14px}
-.belt{display:flex;align-items:center;gap:8px}
-.hub{flex:1;border-radius:18px;padding:10px 12px;color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.15);min-height:218px}
-.hub .n{font-size:31px;font-weight:900;letter-spacing:-1px}.hub .r{display:inline-block;background:rgba(255,255,255,.25);border-radius:20px;padding:0 10px;font-size:19px;font-weight:800;margin-left:4px;vertical-align:4px}
-.hub ul{list-style:none;margin-top:6px}.hub li{font-size:21px;font-weight:700;line-height:1.4;letter-spacing:-1px}
-.mid{width:62px;text-align:center;font-size:46px;color:#7048E8;font-weight:900;line-height:1}.mid small{display:block;font-size:15px;font-weight:800}
-.bt{display:flex;gap:10px;margin-top:18px}.k{flex:1;background:#fff;border-radius:16px;text-align:center;padding:14px 4px;box-shadow:0 4px 10px rgba(0,0,0,.08);border-top:8px solid}
-.k b{display:block;font-size:32px;letter-spacing:-1px}.k span{font-size:16.5px;color:#495057;font-weight:700;letter-spacing:-1px}
-</style><div class="f"><h1>🤖 서울형 피지컬 AI 벨트 <span class="yr">2026</span></h1>
-<div class="sub">AI 두뇌(양재)와 로봇 실증(수서)을 하나로 — 서울시 2026. 1. 발표</div>
-<div class="belt">
-<div class="hub" style="background:linear-gradient(160deg,#4C6EF5,#7048E8)"><div class="n">양재<span class="r">두뇌 거점</span></div><ul>
-<li>· AI 특구(약 40만㎡)</li><li>· 서울 AI 허브·AI 대학원</li><li>· 서울 AI 테크시티<br>&nbsp;&nbsp;(2028년 착공 목표)</li></ul></div>
-<div class="mid">⇄<small>연결</small></div>
-<div class="hub" style="background:linear-gradient(160deg,#F76707,#D6336C)"><div class="n">수서<span class="r">실증 거점</span></div><ul>
-<li>· 서울로봇테크센터<br>&nbsp;&nbsp;(2030년 완공 예정)</li><li>· 로봇산업 특정개발<br>&nbsp;&nbsp;진흥지구 지정 추진</li></ul></div></div>
-<div class="bt"><div class="k" style="border-color:#2F9E44"><b style="color:#2F9E44">47건</b><span>로봇플러스 테스트필드 PoC</span></div>
-<div class="k" style="border-color:#1C7ED6"><b style="color:#1C7ED6">36.8만 명</b><span>창동 과학관 2년 누적 이용</span></div>
-<div class="k" style="border-color:#F03E3E"><b style="color:#F03E3E">1,500억 원</b><span>피지컬 AI 펀드(2026 신설)</span></div></div></div>
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>개인함 · 잠금</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101725;color:#f0f4ff;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:18px;font-family:"맑은 고딕",system-ui,sans-serif;word-break:keep-all}
+main{width:min(100%,394px);background:#1b2537;border:1px solid #394967;padding:clamp(20px,6vw,32px);border-radius:22px;box-shadow:0 18px 60px #080c1655}
+svg{background:#302b4a;color:#cbbbff;padding:11px;border-radius:14px;display:block}
+h1{font-size:24px;letter-spacing:-1px;margin:20px 0 8px}p{font-size:14px;color:#c1cde2;line-height:1.65;margin:0 0 23px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
+button,input,#download{width:100%;border-radius:10px;padding:14px 12px;font:inherit;font-size:16px}
+input{background:#0e1726;border:1px solid #526482;color:white}
+button,#download{margin-top:12px;background:#c8baff;color:#1d1633;font-weight:bold;cursor:pointer;border:none;text-decoration:none;text-align:center}
+button:disabled{opacity:.65}#download:not([hidden]){display:block}input:focus-visible,button:focus-visible{outline:3px solid #97dff4;outline-offset:2px}
+#status:not(:empty){font-size:14px;line-height:1.6;color:#ffd1a1;margin-top:14px}
+</style></head><body>
+<main>
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
+<h1>개인함</h1>
+<p>이 자료를 열려면 개인함 코드가 필요합니다.</p>
+<form id="entry" autocomplete="off">
+<label for="code">개인함 코드</label>
+<input id="code" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+<button id="submit" type="submit">잠금 해제</button>
+</form>
+<div role="status" id="status"></div><a id="download" hidden>파일 열기</a>
+<noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script id="sealed" type="application/json">{"salt":"nUrqZhp2+tZyEt3rnGC92g==","body":"jNlcDO0jY/k9OoLOYkaiZ00JKyUywc+sNCVkrNPfQHLRRyGUlFxOQOnQjv5I9t9vaXD8wDfbqnA/gtd9lCn1lvNZCLru/jy4jLP19SZbELKzVXwsMiS2zTlQ4oTQnYVz9NypLkVG0C/6Hqp24qggmJOd8g8fiKrBSnB76RAxIWq6LCWDJcW00pgiV7dlQuRXXdGbFW89/AQf5XzSH+rkqKxwIpxVsMmQbsXsm2YvVRvxMgts1aZbxE5rBE2NqsBB54xVKvlmXM3kzEItn0thAlHr9HESdGq3HsB6ge1GEHjbMvPjcGX4Q49ez81edJ9U9d0AYAY3u5xYVop/D1MHzvxZP8tXxVkxXZJAaUJNDeOrxkbAJ7ycj4rFsEJXD/xTgIDk6yB9mw2mfpe/pFI+uBFrsST9jPkdUDzmZr/bu8sXkEVdn4bBgLMzPcKx177YpN1jtTL9jRMts3mtgBXPFB8OJ4X7zimIOJd1o0WA4Kk9yoQs+6Xqa85RplZRXq3Ne0kWpuTV+SJAtSKQ0EasKMjC94D39zG9v9dJ+XnRS7Wvbe1USWq7LHmZMyJ1CgFJKScpBTW/HGJyrU4PsyyMt/u3/k9yfuI3DIS7+pecEqNmYKxxv7HNTfCjcdY/q7m667Fg0UG+JX6gDqhflRBoLD2sX9mkt4CVY315eZxPOZ4EtXhB1IYANmGjrdMMvWspPA8p+bv0XKuN1GU4gdi2eG7k+0AFaGOoI7x3k5B5uJwnqaGSUWM/VtvSRYow0+ZhKmrIgvsPT4fX+SWx6YoE6Pe+Nl311mk0AdnEhcF8VhJzLgx/5/EYD1/AdOKaowSEiGMo5NsG1b4hL1+gG0MWcC1eMafdqvUo0qmj1MkGeijEsuFT9o01lnM9Dq0pzmspBoKfYD7rcN2RlB967ml6rWCkD5iXAKHqR8DOHnmIvbgR92oYa8Ka7Fpbn2AmZl7BHysXxHZBcjjafXQOA9fDZE7gUZUhDNw+q1nH0pegUNm2VoTaJph8qkOl+QkscN6ICIdJlljUegvo37rdWVvoNT0hUSY//bUkMtdkgnoBuwdjAEdhvjXP9zdhr7RM6m/bAUEQZ+WiuEtLaxYhuBWoRfkX/dVeeslx1FN3I+w+aHm2BRvNGweJTz4k1RFLRq7OghW3exL4Qo7YGki/sbjkrJA+mouCzElXHp3FPjZXkbdD3HQeH5OqlO4m91dX2EKI9DDTqN21ASYfAV3i/oBTI1RV3bev7lCk10kTSxd8oj+CsSc227YLprl328lh6XXlXEf3Y7eHecuub6qGIS9OlCho6H5mFNnnFZqv2XIns83Drn4eDndWVsL4gQfBhDc5eBUGxnNGSeK9wupK3o5Xt7GnX1F4izdkeNya9pIJvRRHGzyNBenCqjO9nNQlIwCnaM1R1sYAkQbWH492MQ6NnrbMbpp+9s78YXirkNbj9V9mxIGsV3OHqc7nly1x08L3SqANvT50t+B+8fVm4i63cWwS6mfS9OjK/69y5sytb+Sonmrnc+19+q1cegXtLGmkh14ONmbOLTGdkOSZHIf9jFg/8vXMKjE9gA1Wm9Ck/RhKiW7btWskg6DHO6XFdItlqASCee7Qbh75b23H31G/x//9vGEd/lD4QmyyJIytky6PTc94GgRqtDKd0V1lZn6pPpXqY8rBkzFCTvI44AvsbgH4yekxoaCsOTOP6ox215pNRnBux4h1mAlJlzETYH/DGlnnE7s621hK4cMeB4pFNu0orbbjdDBkrpDQtfQdSEFGclZE+h2iHOafF9+oPnu4ifsAzZCY+aLZVtw82ANjxfGtCDK6xRDKJeiC6rFop2CTK8XW2k2bHhFN+99QHEjRSAd1HJeRQNLo0l8LxzZDywEhzSAJnRSGeRjJ+qLAv1BzCKXhI+DUHCeAFfJrH1p84JxnI2OAbGuY0+Yj3enhSuzwzGWMLxJiM9JMzAhX5f73NzqOFBtEEIKpiVn0c1QJBIc="}</script>
+<script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id), input=byId('code'), submit=byId('submit'), status=byId('status');
+const bytes=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+const base=new URL('/'+location.pathname.split('/')[1]+'/',location.origin);
+const nameOf=url=>decodeURIComponent(new URL(url,location.href).pathname.slice(base.pathname.length)).normalize('NFC');
+async function decrypt(key,buf){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+}
+async function unpack(key,packet){
+  const data=await decrypt(key,bytes(packet.body));
+  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).json();
+}
+async function derive(code,salt){
+  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(salt)},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+function resources(key,files){
+  const cache=new Map();
+  return async name=>{
+    if(!Object.hasOwn(files,name))throw Error('missing');
+    if(!cache.has(name)){
+      const [id,type]=files[name];
+      cache.set(name,(async()=>{
+        const res=await fetch(new URL('files/'+id+'.bin',base));
+        if(!res.ok)throw Error('missing');
+        const data=await decrypt(key,new Uint8Array(await res.arrayBuffer()));
+        return URL.createObjectURL(new Blob([data],{type}));
+      })().catch(e=>{cache.delete(name);throw e}));
+    }
+    return cache.get(name);
+  };
+}
+function bindFiles(key,files){
+  const urlFor=resources(key,files);
+  const imgs=[...document.images].filter(im=>im.dataset.file);
+  async function load(im){
+    try{im.src=await urlFor(im.dataset.file)}catch{im.alt='그림을 불러오지 못했습니다. 눌러서 다시 열어 보세요.'}
+  }
+  if(imgs.length){
+    const watcher=new IntersectionObserver(entries=>{
+      for(const item of entries)if(item.isIntersecting){
+        watcher.unobserve(item.target);load(item.target);
+      }
+    },{rootMargin:'600px'});
+    for(const im of imgs)watcher.observe(im);
+  }
+  document.addEventListener('click',async e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||!a.href.startsWith(base.href)||a.getAttribute('href').startsWith('#'))return;
+    const file=nameOf(a.href);
+    if(!Object.hasOwn(files,file))return;
+    e.preventDefault();
+    const view=a.target==='_blank'&&!a.download;
+    const tab=view?window.open('about:blank','_blank'):null;
+    if(tab)tab.opener=null;
+    try{
+      const url=await urlFor(file);
+      if(tab){tab.location.replace(url);return}
+      const tmp=document.createElement('a');
+      tmp.href=url;tmp.download=a.download||file.split('/').pop();tmp.click();
+    }catch{if(tab)tab.close();alert('자료를 받지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}
+  });
+}
+async function show(key,data){
+  if(!data.html){
+    const name=nameOf(location.href);
+    const url=await resources(key,data.files)(name);
+    const a=byId('download');
+    a.href=url;a.textContent=name.split('/').pop();
+    if(!/\.(png|pdf|txt)$/i.test(name))a.download=a.textContent;
+    a.hidden=false;byId('entry').hidden=true;status.textContent='잠금이 풀렸습니다. 아래 파일을 선택하세요.';
+    return;
+  }
+  document.open();
+  window.addEventListener('pagehide',e=>{if(e.persisted)document.documentElement.style.visibility='hidden'});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  if(data.files)document.addEventListener('DOMContentLoaded',()=>bindFiles(key,data.files),{once:true});
+  document.write(data.html);
+  document.close();
+}
+window.addEventListener('pageshow',()=>{input.value=''});
+byId('entry').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(submit.disabled)return;
+  if(!window.crypto?.subtle||!window.DecompressionStream){status.textContent='최신 크롬 또는 엣지에서 열어 주세요.';return}
+  submit.disabled=true;status.textContent='확인 중…';
+  try{
+    const packet=JSON.parse(byId('sealed').textContent);
+    const pending=derive(input.value.trim().normalize('NFC'),packet.salt);
+    input.value='';
+    const key=await pending;
+    const data=await unpack(key,packet);
+    await show(key,data);
+  }catch(err){
+    input.value='';submit.disabled=false;
+    status.textContent=err.name==='OperationError'?'개인함 코드가 맞지 않습니다. 다시 입력해 주세요.':'자료를 열지 못했습니다. 주소와 연결을 확인해 주세요.';
+    input.focus();
+  }
+});
+})();
+</script>
+</body></html>
