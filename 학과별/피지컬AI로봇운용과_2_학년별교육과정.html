@@ -1,136 +1,44 @@
-<!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>개인함 · 잠금</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101725;color:#f0f4ff;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:18px;font-family:"맑은 고딕",system-ui,sans-serif;word-break:keep-all}
-main{width:min(100%,394px);background:#1b2537;border:1px solid #394967;padding:clamp(20px,6vw,32px);border-radius:22px;box-shadow:0 18px 60px #080c1655}
-svg{background:#302b4a;color:#cbbbff;padding:11px;border-radius:14px;display:block}
-h1{font-size:24px;letter-spacing:-1px;margin:20px 0 8px}p{font-size:14px;color:#c1cde2;line-height:1.65;margin:0 0 23px}
-label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
-button,input,#download{width:100%;border-radius:10px;padding:14px 12px;font:inherit;font-size:16px}
-input{background:#0e1726;border:1px solid #526482;color:white}
-button,#download{margin-top:12px;background:#c8baff;color:#1d1633;font-weight:bold;cursor:pointer;border:none;text-decoration:none;text-align:center}
-button:disabled{opacity:.65}#download:not([hidden]){display:block}input:focus-visible,button:focus-visible{outline:3px solid #97dff4;outline-offset:2px}
-#status:not(:empty){font-size:14px;line-height:1.6;color:#ffd1a1;margin-top:14px}
-</style></head><body>
-<main>
-<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
-<h1>개인함</h1>
-<p>이 자료를 열려면 개인함 코드가 필요합니다.</p>
-<form id="entry" autocomplete="off">
-<label for="code">개인함 코드</label>
-<input id="code" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
-<button id="submit" type="submit">잠금 해제</button>
-</form>
-<div role="status" id="status"></div><a id="download" hidden>파일 열기</a>
-<noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
-</main>
-<script id="sealed" type="application/json">{"salt":"nUrqZhp2+tZyEt3rnGC92g==","body":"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"}</script>
-<script>
-(()=>{
-'use strict';
-const byId=id=>document.getElementById(id), input=byId('code'), submit=byId('submit'), status=byId('status');
-const bytes=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
-const base=new URL('/'+location.pathname.split('/')[1]+'/',location.origin);
-const nameOf=url=>decodeURIComponent(new URL(url,location.href).pathname.slice(base.pathname.length)).normalize('NFC');
-async function decrypt(key,buf){
-  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
-}
-async function unpack(key,packet){
-  const data=await decrypt(key,bytes(packet.body));
-  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return new Response(stream).json();
-}
-async function derive(code,salt){
-  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(salt)},raw,{name:'AES-GCM',length:256},false,['decrypt']);
-}
-function resources(key,files){
-  const cache=new Map();
-  return async name=>{
-    if(!Object.hasOwn(files,name))throw Error('missing');
-    if(!cache.has(name)){
-      const [id,type]=files[name];
-      cache.set(name,(async()=>{
-        const res=await fetch(new URL('files/'+id+'.bin',base));
-        if(!res.ok)throw Error('missing');
-        const data=await decrypt(key,new Uint8Array(await res.arrayBuffer()));
-        return URL.createObjectURL(new Blob([data],{type}));
-      })().catch(e=>{cache.delete(name);throw e}));
-    }
-    return cache.get(name);
-  };
-}
-function bindFiles(key,files){
-  const urlFor=resources(key,files);
-  const imgs=[...document.images].filter(im=>im.dataset.file);
-  async function load(im){
-    try{im.src=await urlFor(im.dataset.file)}catch{im.alt='그림을 불러오지 못했습니다. 눌러서 다시 열어 보세요.'}
-  }
-  if(imgs.length){
-    const watcher=new IntersectionObserver(entries=>{
-      for(const item of entries)if(item.isIntersecting){
-        watcher.unobserve(item.target);load(item.target);
-      }
-    },{rootMargin:'600px'});
-    for(const im of imgs)watcher.observe(im);
-  }
-  document.addEventListener('click',async e=>{
-    const a=e.target.closest('a[href]');
-    if(!a||!a.href.startsWith(base.href)||a.getAttribute('href').startsWith('#'))return;
-    const file=nameOf(a.href);
-    if(!Object.hasOwn(files,file))return;
-    e.preventDefault();
-    const view=a.target==='_blank'&&!a.download;
-    const tab=view?window.open('about:blank','_blank'):null;
-    if(tab)tab.opener=null;
-    try{
-      const url=await urlFor(file);
-      if(tab){tab.location.replace(url);return}
-      const tmp=document.createElement('a');
-      tmp.href=url;tmp.download=a.download||file.split('/').pop();tmp.click();
-    }catch{if(tab)tab.close();alert('자료를 받지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}
-  });
-}
-async function show(key,data){
-  if(!data.html){
-    const name=nameOf(location.href);
-    const url=await resources(key,data.files)(name);
-    const a=byId('download');
-    a.href=url;a.textContent=name.split('/').pop();
-    if(!/\.(png|pdf|txt)$/i.test(name))a.download=a.textContent;
-    a.hidden=false;byId('entry').hidden=true;status.textContent='잠금이 풀렸습니다. 아래 파일을 선택하세요.';
-    return;
-  }
-  document.open();
-  window.addEventListener('pagehide',e=>{if(e.persisted)document.documentElement.style.visibility='hidden'});
-  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-  if(data.files)document.addEventListener('DOMContentLoaded',()=>bindFiles(key,data.files),{once:true});
-  document.write(data.html);
-  document.close();
-}
-window.addEventListener('pageshow',()=>{input.value=''});
-byId('entry').addEventListener('submit',async event=>{
-  event.preventDefault();
-  if(submit.disabled)return;
-  if(!window.crypto?.subtle||!window.DecompressionStream){status.textContent='최신 크롬 또는 엣지에서 열어 주세요.';return}
-  submit.disabled=true;status.textContent='확인 중…';
-  try{
-    const packet=JSON.parse(byId('sealed').textContent);
-    const pending=derive(input.value.trim().normalize('NFC'),packet.salt);
-    input.value='';
-    const key=await pending;
-    const data=await unpack(key,packet);
-    await show(key,data);
-  }catch(err){
-    input.value='';submit.disabled=false;
-    status.textContent=err.name==='OperationError'?'개인함 코드가 맞지 않습니다. 다시 입력해 주세요.':'자료를 열지 못했습니다. 주소와 연결을 확인해 주세요.';
-    input.focus();
-  }
-});
-})();
-</script>
-</body></html>
+<html><head><meta charset="utf-8"><style>*{box-sizing:border-box;word-break:keep-all} body{margin:0;font-family:"맑은 고딕";color:#16181d;background:#fff}
+.w{width:1600px;padding:30px 34px 28px;background:radial-gradient(circle at 0% 0%,#FFE8F0 0,rgba(255,255,255,0) 32%),radial-gradient(circle at 100% 0%,#E3F0FF 0,rgba(255,255,255,0) 34%),radial-gradient(circle at 100% 100%,#E3FAF0 0,rgba(255,255,255,0) 36%),radial-gradient(circle at 0% 100%,#FFF6DA 0,rgba(255,255,255,0) 34%),#FFFFFF;position:relative} .w::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,#FF6B6B,#FF922B,#FCC419,#51CF66,#22B8CF,#4C6EF5,#845EF7,#F06595)}
+h1{font-size:40px;margin:6px 0 0;font-weight:900;letter-spacing:-.5px} h1 em{font-style:normal;background:linear-gradient(90deg,#228BE6,#15AABF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;color:#3d4452;margin:8px 0 14px;font-weight:600} .story{display:flex;gap:10px;align-items:center;margin-bottom:20px}
+.st{color:#fff;font-weight:800;font-size:18px;padding:9px 22px;border-radius:24px;box-shadow:0 4px 10px rgba(0,0,0,.15)} .story .st:nth-child(1){background:linear-gradient(135deg,#FF6B6B,#FF922B)!important} .story .st:nth-child(3){background:linear-gradient(135deg,#FCC419,#51CF66)} .story .st:nth-child(5){background:linear-gradient(135deg,#22B8CF,#4C6EF5)} .story .st:nth-child(7){background:linear-gradient(135deg,#845EF7,#F06595)}
+.arw{color:#845EF7;font-size:22px;font-weight:900}
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(60,40,140,.12);padding:20px 20px 18px;position:relative;overflow:hidden;border:2px solid #E7F5FF} .card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#228BE6,#15AABF)}
+h3{margin:2px 0 12px;font-size:21px;display:flex;align-items:center;gap:9px} h3::before{content:"";width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#228BE6,#15AABF);flex:none}
+.cap{font-size:14px;color:#6b7383;margin-bottom:8px} .foot{font-size:13.5px;color:#5c6475;margin-top:16px;padding-top:8px;border-top:2px dashed #E0D8F5}
+.chip{display:inline-block;background:#fff;border:2px solid #E3E8F2;border-radius:10px;padding:5px 11px;margin:3px 5px 3px 0;font-size:15px;font-weight:700} .chip.ai{background:linear-gradient(135deg,#228BE6,#15AABF);color:#fff;border-color:transparent;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.grad{background:linear-gradient(120deg,#228BE6 0%,#15AABF 55%,#1864AB 100%);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18)} .grad::before{display:none}
+table{border-collapse:separate;border-spacing:0;width:100%} td,th{padding:7px 9px;font-size:15px;border-bottom:1px solid #EEF0F6;text-align:left;vertical-align:top} th{background:linear-gradient(90deg,#228BE6,#15AABF);color:#fff;font-size:14px} th:first-child{border-radius:10px 0 0 0} th:last-child{border-radius:0 10px 0 0} tr:nth-child(odd) td{background:#E7F5FF}
+.lv{display:inline-flex;width:28px;height:28px;border-radius:8px;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;align-items:end} .stp{border-radius:20px;padding:22px 20px 22px;color:#fff;position:relative;box-shadow:0 10px 22px rgba(40,20,120,.25)}
+.steps .stp:nth-child(1){background:linear-gradient(150deg,#FF6B6B,#FF922B)!important} .steps .stp:nth-child(2){background:linear-gradient(150deg,#FCC419,#40C057)!important} .steps .stp:nth-child(3){background:linear-gradient(150deg,#22B8CF,#4C6EF5)!important} .steps .stp:nth-child(4){background:linear-gradient(150deg,#845EF7,#E64980)!important}
+.stp .no{position:absolute;top:-18px;left:18px;width:42px;height:42px;border-radius:21px;background:#fff;color:#5F3DC4;font-weight:900;font-size:21px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.stp .lv2{display:inline-block;background:rgba(255,255,255,.95);color:#223;font-weight:800;font-size:14px;border-radius:12px;padding:3px 11px;margin:14px 0 9px} .stp .tt{font-size:23px;font-weight:900;line-height:1.3;min-height:92px;text-shadow:0 1px 3px rgba(0,0,0,.18)} .stp .yr{font-size:15px;font-weight:800;margin:8px 0} .stp .ax{font-size:14.5px;line-height:1.5}
+.steps .stp{position:relative} .steps .stp:not(:last-child)::after{content:"➜";position:absolute;right:-38px;top:55%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B6B,#845EF7);color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(80,40,160,.35);z-index:5}
+.band{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12)} .band div{padding:13px 18px;color:#fff;font-size:15px} .band b{display:block;font-size:19px}
+.band div:nth-child(1){background:#FF6B6B!important} .band div:nth-child(2){background:#F59F00!important} .band div:nth-child(3){background:#1C9FD8!important} .band div:nth-child(4){background:#7950F2!important}
+.yrs{display:grid;grid-template-columns:1fr 1.05fr 1.5fr;gap:40px} .yc{border-radius:20px;padding:18px 18px 16px;color:#fff;box-shadow:0 10px 22px rgba(40,20,120,.22)}
+.yrs .yc:nth-child(1){background:linear-gradient(150deg,#FF922B,#FCC419)!important} .yrs .yc:nth-child(2){background:linear-gradient(150deg,#20C997,#228BE6)!important} .yrs .yc:nth-child(3){background:linear-gradient(150deg,#7950F2,#E64980)!important}
+.yrs .yc{position:relative} .yrs .yc:not(:last-child)::after{content:"➜";position:absolute;right:-38px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B6B,#845EF7);color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(80,40,160,.35);z-index:5}
+.yc h4{margin:0;font-size:26px;text-shadow:0 1px 3px rgba(0,0,0,.2)} .yc .t{font-size:15px;font-weight:700;margin-bottom:10px} .yc .rb{background:rgba(255,255,255,.22);border-radius:12px;padding:9px 12px;margin-bottom:12px;font-weight:800;font-size:15px} .yc .tr{height:10px;background:rgba(255,255,255,.35);border-radius:5px;margin-top:6px} .yc .fi{height:10px;border-radius:5px;background:linear-gradient(90deg,#FFF3BF,#FFD43B)}
+.yc .ch{display:inline-block;background:rgba(255,255,255,.95);color:#1a2233;border-radius:9px;padding:5px 10px;margin:3px 4px 3px 0;font-size:15px;font-weight:800} .yc .ch.ai{background:#FFE066}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px} .three{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:44px;align-items:stretch}
+.three > div{position:relative} .three > div:not(:last-child)::after{content:"➜";position:absolute;right:-42px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B6B,#845EF7);color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(80,40,160,.35);z-index:5}
+.flow{border-radius:18px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.06)} .flow h4{margin:0 0 10px;font-size:19px}
+.three > div:nth-child(1) .flow:nth-child(2),.three > div:nth-child(2) .flow:nth-child(2){background:#FFF0F0!important;border:2px solid #FFC9C9}
+.three > div:nth-child(1) .flow:nth-child(3),.three > div:nth-child(2) .flow:nth-child(3){background:#EBFBEE!important;border:2px solid #B2F2BB}
+.three > div:nth-child(1) .flow:nth-child(4),.three > div:nth-child(2) .flow:nth-child(4){background:#EDF2FF!important;border:2px solid #BAC8FF}
+.three > div:nth-child(3) .flow:nth-child(2){background:linear-gradient(135deg,#FF6B6B,#FF922B)!important} .three > div:nth-child(3) .flow:nth-child(3){background:linear-gradient(135deg,#20C997,#228BE6)!important} .three > div:nth-child(3) .flow:nth-child(4){background:linear-gradient(135deg,#7950F2,#E64980)!important}
+.box{background:#fff;border-radius:12px;padding:11px 13px;margin-bottom:10px;box-shadow:0 2px 8px rgba(20,40,90,.10);border-left:6px solid #228BE6} .box b{font-size:16.5px} .box div{font-size:14.5px;color:#4a5261;margin-top:3px;line-height:1.45}
+.def{font-size:19px;line-height:1.6;font-weight:800} .num{display:inline-flex;width:30px;height:30px;border-radius:15px;color:#fff;font-weight:900;align-items:center;justify-content:center;margin-right:9px;font-size:15px;flex:none}
+.li:nth-child(4n+2) .num{background:#FF6B6B!important} .li:nth-child(4n+3) .num{background:#F59F00!important} .li:nth-child(4n) .num{background:#12B886!important} .li:nth-child(4n+1) .num{background:#7950F2!important}
+.li{display:flex;margin-bottom:10px;font-size:16.5px;line-height:1.45} .li span.s{color:#6b7383;font-size:14px;display:block}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px} .hd{font-size:18px;font-weight:900;margin-bottom:8px} .it{font-size:16.5px;padding:7px 0 7px 26px;border-bottom:1px dashed #D5DBE6;position:relative} .it::before{content:"✔";position:absolute;left:2px;top:6px;color:#228BE6;font-weight:900}
+.cols3 .card:nth-child(1)::before{background:linear-gradient(90deg,#FF6B6B,#FF922B)} .cols3 .card:nth-child(2)::before{background:linear-gradient(90deg,#FCC419,#51CF66)} .cols3 .card:nth-child(3)::before{background:linear-gradient(90deg,#22B8CF,#845EF7)}
+.cols3 .card:nth-child(1) .hd::before{content:"🏭 "} .cols3 .card:nth-child(2) .hd::before{content:"🏅 "} .cols3 .card:nth-child(3) .hd::before{content:"🎓 "}
+.cols3 .card:nth-child(1) .hd{color:#E8590C!important} .cols3 .card:nth-child(2) .hd{color:#2B8A3E!important} .cols3 .card:nth-child(3) .hd{color:#5F3DC4!important}
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:40px} .rm > div{position:relative} .rm > div:not(:last-child)::after{content:"➜";position:absolute;right:-38px;top:60px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FF6B6B,#845EF7);color:#fff;font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(80,40,160,.35);z-index:5}
+.rm > div:nth-child(1) .rmh{background:linear-gradient(135deg,#FF6B6B,#FF922B)!important} .rm > div:nth-child(2) .rmh{background:linear-gradient(135deg,#20C997,#228BE6)!important} .rm > div:nth-child(3) .rmh{background:linear-gradient(135deg,#7950F2,#E64980)!important}
+.rm > div:nth-child(1) .rmb .hd{color:#E8590C!important} .rm > div:nth-child(2) .rmb .hd{color:#1971C2!important} .rm > div:nth-child(3) .rmb .hd{color:#5F3DC4!important}
+.rmh{border-radius:16px 16px 0 0;padding:12px 16px;color:#fff} .rmh b{font-size:26px} .rmh span{font-size:14.5px;display:block} .rmb{background:#fff;border:2px solid #E3E0F5;border-top:none;border-radius:0 0 16px 16px;padding:12px 14px} .rmb .r{margin-bottom:11px;padding-left:10px;border-left:4px solid #E9E3FF} .rmb .r b{font-size:16px} .rmb .r div{font-size:14px;color:#4a5261;line-height:1.45}</style></head><body><div class="w"><h1><em>피지컬AI로봇운용과</em> 학년별 교육과정</h1><div class="sub">부품을 조립해 장치를 만들고, 장치를 이어 라인을 움직이게 한다</div><div class="story"><span class="st l">기초를 쌓고</span><span class="arw">▶</span><span class="st">능력단위를 익히고</span><span class="arw">▶</span><span class="st">AX로 통합한다</span></div><div class="yrs"><div class="yc" style="background:linear-gradient(160deg,#2FA4E7,#2563EB)"><h4>1학년 · 20학점</h4><div class="t">도메인 기초</div><div class="rb">AI 교과 비중 20.0% <span style="font-weight:500;opacity:.9">(AI 교과 4학점 · 기준 15% 이상)</span><div class="tr"><div class="fi" style="width:20.0%"></div></div></div><span class="ch ai">인공지능 일반 2</span><span class="ch">자동화 설비 3</span><span class="ch">기계 제도 3</span><span class="ch">전기·전자 일반 2</span><span class="ch">로봇과 공학세계 2</span><span class="ch">기계 수동 조립 3</span><span class="ch">기계요소 설계 3</span><span class="ch ai">빅 데이터 분석 2</span></div><div class="yc" style="background:linear-gradient(160deg,#2563EB,#4F46E5)"><h4>2학년 · 24학점</h4><div class="t">능력단위 실무</div><div class="rb">AI 교과 비중 33.3% <span style="font-weight:500;opacity:.9">(AI 교과 8학점 · 기준 25% 이상)</span><div class="tr"><div class="fi" style="width:33.33333333333333%"></div></div></div><span class="ch">기계 수동 조립 3</span><span class="ch">기계요소 설계 3</span><span class="ch ai">빅 데이터 분석 2</span><span class="ch">기계 일반 2</span><span class="ch ai">스마트 공장 일반 2</span><span class="ch">기계 소프트웨어 개발 8</span><span class="ch ai">AI 자동화 미니 프로젝트 4</span></div><div class="yc" style="background:linear-gradient(160deg,#4F46E5,#6D28D9)"><h4>3학년 · 58학점</h4><div class="t">AX 통합·심화</div><div class="rb">AI 교과 비중 84.5% <span style="font-weight:500;opacity:.9">(AI 교과 49학점 · 기준 50% 이상)</span><div class="tr"><div class="fi" style="width:84.48275862068965%"></div></div></div><span class="ch">기계 소프트웨어 개발 9</span><span class="ch ai">AI 로봇 현장운용 11</span><span class="ch ai">AI 협동로봇 안전 13</span><span class="ch ai">AI 제조데이터 분석 11</span><span class="ch ai">피지컬 AI 8</span><span class="ch ai">캡스톤 디자인 6</span></div></div><div class="foot">노란 칩 = AI 교과 · 숫자 = 학점 · 전문교과 102학점(10·10·12·12·29·29) · 주력 자격 : 과정평가형 자동화설비산업기사 · 3학년 핵심역량 : AI 로봇 현장운용 · AI 협동로봇 안전 · AI 제조데이터 분석 · 자료 : v5 통합본(2026-11-16) · 3학년 교과 안 B(2026-11-17) · 2학년 AI 자동화 미니 프로젝트 편성(2026-12-01) 기준</div></div></body></html>

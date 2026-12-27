@@ -1,136 +1,205 @@
-<!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
-<title>개인함 · 잠금</title>
+<meta charset="utf-8">
+<title>교육과정 개편 중점</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101725;color:#f0f4ff;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:18px;font-family:"맑은 고딕",system-ui,sans-serif;word-break:keep-all}
-main{width:min(100%,394px);background:#1b2537;border:1px solid #394967;padding:clamp(20px,6vw,32px);border-radius:22px;box-shadow:0 18px 60px #080c1655}
-svg{background:#302b4a;color:#cbbbff;padding:11px;border-radius:14px;display:block}
-h1{font-size:24px;letter-spacing:-1px;margin:20px 0 8px}p{font-size:14px;color:#c1cde2;line-height:1.65;margin:0 0 23px}
-label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
-button,input,#download{width:100%;border-radius:10px;padding:14px 12px;font:inherit;font-size:16px}
-input{background:#0e1726;border:1px solid #526482;color:white}
-button,#download{margin-top:12px;background:#c8baff;color:#1d1633;font-weight:bold;cursor:pointer;border:none;text-decoration:none;text-align:center}
-button:disabled{opacity:.65}#download:not([hidden]){display:block}input:focus-visible,button:focus-visible{outline:3px solid #97dff4;outline-offset:2px}
-#status:not(:empty){font-size:14px;line-height:1.6;color:#ffd1a1;margin-top:14px}
-</style></head><body>
-<main>
-<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>
-<h1>개인함</h1>
-<p>이 자료를 열려면 개인함 코드가 필요합니다.</p>
-<form id="entry" autocomplete="off">
-<label for="code">개인함 코드</label>
-<input id="code" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
-<button id="submit" type="submit">잠금 해제</button>
-</form>
-<div role="status" id="status"></div><a id="download" hidden>파일 열기</a>
-<noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
-</main>
-<script id="sealed" type="application/json">{"salt":"nUrqZhp2+tZyEt3rnGC92g==","body":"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"}</script>
-<script>
-(()=>{
-'use strict';
-const byId=id=>document.getElementById(id), input=byId('code'), submit=byId('submit'), status=byId('status');
-const bytes=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
-const base=new URL('/'+location.pathname.split('/')[1]+'/',location.origin);
-const nameOf=url=>decodeURIComponent(new URL(url,location.href).pathname.slice(base.pathname.length)).normalize('NFC');
-async function decrypt(key,buf){
-  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
-}
-async function unpack(key,packet){
-  const data=await decrypt(key,bytes(packet.body));
-  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return new Response(stream).json();
-}
-async function derive(code,salt){
-  const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(salt)},raw,{name:'AES-GCM',length:256},false,['decrypt']);
-}
-function resources(key,files){
-  const cache=new Map();
-  return async name=>{
-    if(!Object.hasOwn(files,name))throw Error('missing');
-    if(!cache.has(name)){
-      const [id,type]=files[name];
-      cache.set(name,(async()=>{
-        const res=await fetch(new URL('files/'+id+'.bin',base));
-        if(!res.ok)throw Error('missing');
-        const data=await decrypt(key,new Uint8Array(await res.arrayBuffer()));
-        return URL.createObjectURL(new Blob([data],{type}));
-      })().catch(e=>{cache.delete(name);throw e}));
-    }
-    return cache.get(name);
-  };
-}
-function bindFiles(key,files){
-  const urlFor=resources(key,files);
-  const imgs=[...document.images].filter(im=>im.dataset.file);
-  async function load(im){
-    try{im.src=await urlFor(im.dataset.file)}catch{im.alt='그림을 불러오지 못했습니다. 눌러서 다시 열어 보세요.'}
-  }
-  if(imgs.length){
-    const watcher=new IntersectionObserver(entries=>{
-      for(const item of entries)if(item.isIntersecting){
-        watcher.unobserve(item.target);load(item.target);
-      }
-    },{rootMargin:'600px'});
-    for(const im of imgs)watcher.observe(im);
-  }
-  document.addEventListener('click',async e=>{
-    const a=e.target.closest('a[href]');
-    if(!a||!a.href.startsWith(base.href)||a.getAttribute('href').startsWith('#'))return;
-    const file=nameOf(a.href);
-    if(!Object.hasOwn(files,file))return;
-    e.preventDefault();
-    const view=a.target==='_blank'&&!a.download;
-    const tab=view?window.open('about:blank','_blank'):null;
-    if(tab)tab.opener=null;
-    try{
-      const url=await urlFor(file);
-      if(tab){tab.location.replace(url);return}
-      const tmp=document.createElement('a');
-      tmp.href=url;tmp.download=a.download||file.split('/').pop();tmp.click();
-    }catch{if(tab)tab.close();alert('자료를 받지 못했습니다. 연결을 확인하고 다시 눌러 주세요.')}
-  });
-}
-async function show(key,data){
-  if(!data.html){
-    const name=nameOf(location.href);
-    const url=await resources(key,data.files)(name);
-    const a=byId('download');
-    a.href=url;a.textContent=name.split('/').pop();
-    if(!/\.(png|pdf|txt)$/i.test(name))a.download=a.textContent;
-    a.hidden=false;byId('entry').hidden=true;status.textContent='잠금이 풀렸습니다. 아래 파일을 선택하세요.';
-    return;
-  }
-  document.open();
-  window.addEventListener('pagehide',e=>{if(e.persisted)document.documentElement.style.visibility='hidden'});
-  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-  if(data.files)document.addEventListener('DOMContentLoaded',()=>bindFiles(key,data.files),{once:true});
-  document.write(data.html);
-  document.close();
-}
-window.addEventListener('pageshow',()=>{input.value=''});
-byId('entry').addEventListener('submit',async event=>{
-  event.preventDefault();
-  if(submit.disabled)return;
-  if(!window.crypto?.subtle||!window.DecompressionStream){status.textContent='최신 크롬 또는 엣지에서 열어 주세요.';return}
-  submit.disabled=true;status.textContent='확인 중…';
-  try{
-    const packet=JSON.parse(byId('sealed').textContent);
-    const pending=derive(input.value.trim().normalize('NFC'),packet.salt);
-    input.value='';
-    const key=await pending;
-    const data=await unpack(key,packet);
-    await show(key,data);
-  }catch(err){
-    input.value='';submit.disabled=false;
-    status.textContent=err.name==='OperationError'?'개인함 코드가 맞지 않습니다. 다시 입력해 주세요.':'자료를 열지 못했습니다. 주소와 연결을 확인해 주세요.';
-    input.focus();
-  }
-});
-})();
-</script>
-</body></html>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;
+       background:radial-gradient(1200px 600px at 15% 0%,#eef5ff 0%,#f7fafd 45%,#fff 100%)}
+  .wrap{width:1600px;padding:38px 46px 34px;position:relative;overflow:hidden}
+  .wrap::before{content:'';position:absolute;inset:0;
+    background-image:linear-gradient(#e8eff7 1px,transparent 1px),linear-gradient(90deg,#e8eff7 1px,transparent 1px);
+    background-size:46px 46px;opacity:.5;pointer-events:none}
+  h1{position:relative;font-size:32px;color:#0d2c52;letter-spacing:-1px}
+  h1 em{font-style:normal;color:#2563eb}
+  .sub{position:relative;margin-top:6px;font-size:13.5px;color:#64748b}
+  .story{position:relative;display:flex;align-items:center;gap:10px;margin:14px 0 20px;font-size:17px;font-weight:700}
+  .st{padding:7px 20px;border-radius:30px;color:#fff;box-shadow:0 4px 14px rgba(30,70,140,.22)}
+  .arw{font-size:18px;color:#94a8c0}
+
+  .main{position:relative;display:grid;grid-template-columns:790px 1fr;gap:22px;align-items:start}
+
+  /* ── 원형 개념도 ── */
+  .stage{position:relative;width:790px;height:706px}
+  .stage svg.lines{position:absolute;inset:0;width:790px;height:706px;pointer-events:none}
+  .core{position:absolute;left:50%;top:352px;transform:translate(-50%,-50%);
+        width:306px;height:306px;border-radius:50%;color:#fff;text-align:center;
+        background:radial-gradient(circle at 32% 28%,#3b82f6 0%,#1d4ed8 55%,#1e3a8a 100%);
+        box-shadow:0 18px 46px rgba(23,54,120,.42),0 0 0 12px rgba(59,130,246,.11),0 0 0 26px rgba(59,130,246,.06);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 34px;z-index:3}
+  .core .k{font-size:12px;font-weight:800;letter-spacing:2px;opacity:.8}
+  .core .m{font-size:14px;font-weight:700;line-height:1.5;margin:9px 0 8px;opacity:.95}
+  .core .g{font-size:27px;font-weight:800;letter-spacing:-1.2px;line-height:1.25;
+           background:rgba(255,255,255,.16);border-radius:14px;padding:9px 14px}
+  .core .g span{color:#fde68a}
+
+  .sat{position:absolute;width:224px;border-radius:15px;background:#fff;padding:13px 15px;
+       box-shadow:0 12px 30px rgba(20,50,100,.16);z-index:2}
+  .sat .h{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .sat .ic{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}
+  .sat .n{font-size:14.5px;font-weight:800;color:#0d2c52;letter-spacing:-.5px;line-height:1.2}
+  .sat p{font-size:11.8px;line-height:1.5;color:#475569}
+  .sat p b{color:#1d4ed8}
+  .sat .no{position:absolute;left:-11px;top:-11px;width:26px;height:26px;border-radius:50%;color:#fff;
+      font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 3px 9px rgba(20,50,100,.3)}
+  .legend{position:absolute;left:0;bottom:-4px;font-size:11.5px;color:#94a3b8;font-weight:700}
+
+  /* ── 오른쪽 ── */
+  .side{display:flex;flex-direction:column;gap:14px}
+  .box{border-radius:15px;background:#fff;padding:18px 22px;box-shadow:0 10px 26px rgba(20,50,100,.12)}
+  .box h3{font-size:15px;color:#0d2c52;letter-spacing:-.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .box h3 span{font-size:11px;font-weight:800;color:#fff;background:#f59e0b;border-radius:20px;padding:3px 10px}
+  .box h3 span.ok{background:#0ea5e9}
+  .ba{border-radius:11px;padding:12px 15px;font-size:13.5px;line-height:1.55}
+  .ba.old{background:#f1f5f9;color:#64748b;box-shadow:inset 0 0 0 1px #dbe3ec}
+  .ba.old s{color:#b91c1c}
+  .ba.new{background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#12306b;box-shadow:inset 0 0 0 2px #bfdbfe;font-weight:700}
+  .ba.new b{color:#1d4ed8}
+  .down{text-align:center;font-size:17px;color:#2563eb;font-weight:900;margin:7px 0}
+
+  .bl{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-top:1px dashed #e2e8f0}
+  .bl:first-of-type{border-top:0}
+  .bl .num{flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+      color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .bl .tx{font-size:13px;line-height:1.5;color:#334155}
+  .bl .tx b{color:#0d2c52}
+  .bl .tx i{font-style:normal;display:block;margin-top:4px;font-size:11.5px;color:#64748b}
+  .bl .tag{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+  .tag.ch{background:#dbeafe;color:#1d4ed8}
+  .tag.kp{background:#dcfce7;color:#15803d}
+
+  .why{border-radius:15px;background:linear-gradient(150deg,#1e3a8a,#312e81);color:#fff;padding:18px 22px;
+       box-shadow:0 12px 30px rgba(20,50,100,.26)}
+  .why h3{font-size:14.5px;margin-bottom:10px;letter-spacing:-.4px}
+  .why .r{display:flex;gap:10px;font-size:12.3px;line-height:1.5;margin-bottom:7px;opacity:.95}
+  .why .r>b{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.2);
+      font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .why .fin{margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);
+      font-size:13.5px;font-weight:800;letter-spacing:-.4px}
+  .why .fin span{color:#fde68a}
+</style>
+
+<div class="wrap">
+  <h1>학과 교육과정 <em>개편 중점 및 운영 특색</em></h1>
+  <div class="sub">신청서 7.1.1 &lt;학과별 교육과정 개편 계획의 중점&gt; · 7.1.2 &lt;학과별 교육과정 운영 특색&gt; &nbsp;|&nbsp; 피지컬AI로봇운용과</div>
+  <div class="story">
+    <span class="st" style="background:linear-gradient(135deg,#94a3b8,#64748b)">지능형 로봇 시스템 리더</span>
+    <span class="arw">▶</span>
+    <span class="st" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">지능형 자동화 시스템 리더</span>
+  </div>
+
+  <div class="main">
+    <!-- ── 원형 개념도 ── -->
+    <div class="stage">
+      <svg class="lines" viewBox="0 0 790 706">
+        <defs>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+            <stop offset="60%" stop-color="#dbeafe" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#c7dbfa" stop-opacity=".55"/>
+          </radialGradient>
+        </defs>
+        <circle cx="395" cy="352" r="284" fill="none" stroke="#cbd9ea" stroke-width="1.6" stroke-dasharray="7 8"/>
+        <circle cx="395" cy="352" r="284" fill="url(#halo)"/>
+        <g stroke="#93b4e0" stroke-width="2.4" stroke-linecap="round">
+          <line x1="395" y1="199" x2="395" y2="158"/>
+          <line x1="512" y1="253" x2="556" y2="216"/>
+          <line x1="486" y1="475" x2="530" y2="510"/>
+          <line x1="304" y1="475" x2="259" y2="510"/>
+          <line x1="278" y1="254" x2="233" y2="216"/>
+        </g>
+        <g fill="#2563eb">
+          <circle cx="395" cy="158" r="5"/><circle cx="556" cy="216" r="5"/>
+          <circle cx="530" cy="510" r="5"/><circle cx="259" cy="510" r="5"/><circle cx="233" cy="216" r="5"/>
+        </g>
+      </svg>
+
+      <div class="core">
+        <div class="k">교육과정 목표</div>
+        <div class="m">메카트로닉스 기술에 AI를 결합하여,<br>자동화 라인을 구축하고<br>시스템을 통합 제어하는</div>
+        <div class="g"><span>'</span>지능형 자동화<br>시스템 리더<span>'</span> 양성</div>
+      </div>
+
+      <div class="sat" style="left:283px;top:6px">
+        <div class="no" style="background:linear-gradient(135deg,#38bdf8,#0284c7)">1</div>
+        <div class="h">
+          <div class="ic" style="background:#e0f2fe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="n">전공 심화 교과목 설정<br>및 과정평가형 운영</div>
+        </div>
+        <p>1학년 뿌리 기초 → 2학년 AI 실무 → 3학년 AX 심화.<br><b>과정평가형 자동화설비산업기사</b> 필수능력단위 9개(331h)를 1-2 ~ 3-1에 편성</p>
+      </div>
+
+      <div class="sat" style="left:557px;top:145px">
+        <div class="no" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">2</div>
+        <div class="h">
+          <div class="ic" style="background:#dbeafe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8h6v13M13 21V3h6v18"/><path d="M8 12h.01M8 16h.01M16 7h.01M16 12h.01"/></svg></div>
+          <div class="n">현장 맞춤형<br>교육과정 운영</div>
+        </div>
+        <p>협약 기업의 직무 분석을 정규 교육과정에 이식하고 기업 엔지니어 <b>코-티칭</b> 운영.<br>학과 대표 기업은 <b>자동화·제어 계열 15개사</b></p>
+      </div>
+
+      <div class="sat" style="left:530px;top:466px">
+        <div class="no" style="background:linear-gradient(135deg,#6366f1,#4338ca)">3</div>
+        <div class="h">
+          <div class="ic" style="background:#e0e7ff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="n">방과후 학교 운영</div>
+        </div>
+        <p>산업기사 자격 대비반과 <b>AICE</b> 등 디지털 역량 자격 대비반 상시 운영.<br>AX 영 마이스터 4대 핵심 역량 미달 학생 집중 보충</p>
+      </div>
+
+      <div class="sat" style="left:34px;top:466px">
+        <div class="no" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">4</div>
+        <div class="h">
+          <div class="ic" style="background:#ede9fe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></div>
+          <div class="n">학교 밖<br>교육과정 운영</div>
+        </div>
+        <p><b>서울과학기술대학교</b>와 연계하여 교내 첨단기술교육센터의 첨단 장비를 활용한 학교 밖 교육과정 운영</p>
+      </div>
+
+      <div class="sat" style="left:8px;top:145px">
+        <div class="no" style="background:linear-gradient(135deg,#f59e0b,#d97706)">5</div>
+        <div class="h">
+          <div class="ic" style="background:#fef3c7"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h9l-1 4h6a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-9l1-4H5"/></svg></div>
+          <div class="n">전공심화<br>동아리 운영</div>
+        </div>
+        <p>전기제어 등 전통 기능 분야와 <b>AI 활용 제조 혁신 경진대회</b>. 메이커 스페이스 기반 창작 동아리로 시제품 제작</p>
+      </div>
+
+      <div class="legend">◦ 바깥 5개 = 7.1.2 &lt;5대 특색&gt;(4개 학과 공통 서술) — 각 칸의 파란 글씨가 피지컬AI로봇운용과의 적용 내용</div>
+    </div>
+
+    <!-- ── 오른쪽 ── -->
+    <div class="side">
+      <div class="box">
+        <h3>7.1.1 · 교육과정 목표 <span>문장 교체</span></h3>
+        <div class="ba old">[<s>로봇 하드웨어와 AI 소프트웨어를 융합하여, 인간과 로봇의 협업을 설계하는 '지능형 로봇 시스템 리더' 양성</s>]</div>
+        <div class="down">▼</div>
+        <div class="ba new">[<b>메카트로닉스 기술에 AI를 결합하여, 자동화 라인을 구축하고 시스템을 통합 제어하는 '지능형 자동화 시스템 리더' 양성</b>]</div>
+      </div>
+
+      <div class="box">
+        <h3>7.1.1 · 개편 중점 두 줄</h3>
+        <div class="bl">
+          <div class="num">①</div>
+          <div class="tx"><b>기계와 전자를 연결하는 시스템 통합 능력 구축.</b> 공유압·모터·PLC·HMI로 설비를 제어하고 협동 로봇을 연동하여 스마트팩토리 전체 공정을 운영하는 통합 역량 구현<span class="tag ch">부분 교체</span>
+            <i>기존 서술에는 필수능력단위 9개 중 'PLC' 하나만 등장했음 — 공기압제어·유압제어·모터제어·HMI프로그램개발을 명시해 자격 트랙과 연결. 협동 로봇 서술은 삭제하지 않고 유지</i></div>
+        </div>
+        <div class="bl">
+          <div class="num">②</div>
+          <div class="tx"><b>제조 공정 전체를 하나의 유기적인 시스템으로 보고,</b> AI 데이터 분석을 통해 병목 구간을 해결하는 통합 설계 감각 배양<span class="tag kp">유지</span>
+            <i>학과 정체성('라인을 통째로 설계·구축한다')과 정확히 일치 — 수정하지 않음</i></div>
+        </div>
+      </div>
+
+      <div class="why">
+        <h3>왜 '로봇'이 아니라 '공정 자동화'인가</h3>
+        <div class="r"><b>A</b><span>과정평가형 <b>자동화설비산업기사</b> 필수능력단위 9개에 <b>로봇 능력단위는 0개</b> — 종목명 자체가 '자동화설비'</span></div>
+        <div class="r"><b>B</b><span>과정평가형 편성 653시간(필수 331 · 선택 258 · 직업기초 32 · 자율편성 32) 가운데 능력단위 16개가 설비 조립·구동·제어와 데이터 영역. 로봇 교과(AMR·AI 로봇과 자동제어)는 3학년 특성화 교과</span></div>
+        <div class="r"><b>C</b><span>7.4 융합 수업 분담이 이미 <b>로봇 하드웨어를 피지컬AI설계제작과</b>에 배정 — 피지컬AI로봇운용과는 '소프트웨어와 지능형 제어'</span></div>
+        <div class="r"><b>D</b><span>로봇을 정체성으로 삼으면 <b>피지컬AI설계제작과와 구분되지 않는다</b> — 심사에서 학과 분리 근거를 댈 수 없음</span></div>
+        <div class="r"><b>E</b><span>협약 예정 15개사 중 로봇 전문은 3개사, 나머지 12개사가 자동화·공정제어·설비운용</span></div>
+        <div class="r"><b>F</b><span>기자재가 <b>PLC·HMI 16대(개인 숙련) + 로봇 2~4대(팀 실습)</b> — 개인 숙련 대상은 제어</span></div>
+        <div class="fin">▶ 피지컬AI설계제작과는 <span>물건을 깎는다</span>, 피지컬AI로봇운용과는 <span>깎는 기계를 움직이게 만든다</span><br>
+          <span style="font-weight:600;font-size:11.5px;opacity:.85;color:#fff">※ 로봇을 삭제하는 것이 아니라, 라인을 구성하는 한 요소로 위치를 조정하는 것 — 협동로봇·AMR 교과와 기자재는 그대로 유지</span></div>
+      </div>
+    </div>
+  </div>
+</div>
